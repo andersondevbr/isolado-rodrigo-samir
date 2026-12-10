@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolado de Matemática 2027 · Prof. Rodrigo Samir</title>
+<meta name="description" content="Isolado de Matemática 2027 com o Prof. Rodrigo Samir, Mestre em Matemática pela UFRN. Turma única para o ENEM 2027, vagas limitadas. Pré-matrícula aberta.">
+<meta property="og:title" content="Isolado de Matemática 2027 · Prof. Rodrigo Samir">
+<meta property="og:description" content="Pré-matrícula liberada. Turma única, vagas limitadas.">
+<meta name="theme-color" content="#071027">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
+<style>
+:root{
+  --navy:#071027;
+  --navy-2:#0c1a3d;
+  --navy-3:#13265a;
+  --blue:#2f6bff;
+  --blue-2:#5b8cff;
+  --yellow:#ffd23f;
+  --red:#d9141c;
+  --red-2:#8f0a10;
+  --chalk:#f3f5fa;
+  --ink:#0b1430;
+  --muted:#93a3c7;
+  --line:rgba(255,255,255,.09);
+  --wa:#25d366;
+  --cond:'Barlow Condensed', Impact, sans-serif;
+  --body:'Barlow', system-ui, sans-serif;
+  --hand:'Caveat', cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+html.lenis{scroll-behavior:auto}
+body{font-family:var(--body);background:var(--navy);color:#fff;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* ---------- tipografia ---------- */
+.cond{font-family:var(--cond);text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+.it{font-style:italic}
+.kicker{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:var(--blue-2);display:inline-flex;align-items:center;gap:.6rem}
+.kicker::before{content:"";width:28px;height:3px;background:currentColor;transform:skewX(-20deg)}
+.hand{font-family:var(--hand);font-weight:700}
+
+/* faixa inclinada estilo arte dos posts */
+.tag{display:inline-block;font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;padding:.15em .55em .1em;transform:skewX(-10deg);line-height:1}
+.tag > span{display:inline-block;transform:skewX(10deg)}
+.tag--blue{background:var(--blue);color:#fff}
+.tag--yellow{background:var(--yellow);color:var(--ink)}
+.tag--white{background:#fff;color:var(--ink)}
+.tag--outline{border:2px solid var(--blue);color:#fff}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.3rem;letter-spacing:.02em;padding:1rem 1.6rem 1rem 1.4rem;border-radius:6px;transition:transform .2s ease, box-shadow .2s ease, background .2s;position:relative;isolation:isolate}
+.btn i{font-size:1.5rem}
+.btn--yellow{background:var(--yellow);color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+.btn--yellow:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--blue)}
+.btn--ghost{border:2px solid rgba(255,255,255,.25);color:#fff}
+.btn--ghost:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+.btn--blue{background:var(--blue);color:#fff;box-shadow:6px 6px 0 var(--yellow)}
+.btn--blue:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--yellow)}
+
+/* ---------- topo ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, backdrop-filter .3s, border-color .3s;border-bottom:1px solid transparent}
+.top.scrolled{background:rgba(7,16,39,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;flex-direction:column;line-height:.85}
+.logo b{font-family:var(--cond);font-weight:900;font-style:italic;font-size:1.65rem;letter-spacing:.02em}
+.logo small{font-family:var(--cond);font-weight:600;letter-spacing:.32em;font-size:.62rem;color:var(--muted);text-transform:uppercase;margin-top:3px}
+.top nav{display:flex;gap:2rem;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1rem}
+.top nav a{opacity:.75;transition:opacity .2s}
+.top nav a:hover{opacity:1}
+.top .btn{font-size:1rem;padding:.6rem 1rem;box-shadow:4px 4px 0 var(--blue)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;padding:110px 0 0;overflow:hidden;
+  background:
+   radial-gradient(900px 600px at 78% 40%, rgba(47,107,255,.28), transparent 60%),
+   radial-gradient(700px 500px at 10% 90%, rgba(47,107,255,.12), transparent 60%),
+   var(--navy)}
+.grid-paper{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:38px 38px;mask-image:radial-gradient(ellipse at 60% 40%, #000 30%, transparent 75%)}
+.name-bg{position:absolute;top:120px;right:-2vw;font-family:var(--cond);font-weight:900;font-style:italic;font-size:clamp(5rem,14vw,13rem);line-height:.82;text-transform:uppercase;text-align:right;pointer-events:none;user-select:none;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.12);white-space:nowrap}
+.name-bg span{display:block}
+.name-bg span:nth-child(2){-webkit-text-stroke:0;color:rgba(255,255,255,.07)}
+
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:end;min-height:calc(100svh - 110px)}
+.hero-copy{padding-bottom:9vh;position:relative;z-index:3}
+.hero-copy .tag{font-size:1.05rem;margin-bottom:1.4rem}
+.hero h1{font-family:var(--cond);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.86;font-size:clamp(3.6rem,8.4vw,7.6rem);letter-spacing:-.01em}
+.hero h1 .l2{color:var(--blue-2)}
+.hero h1 .year{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .14em;transform:skewX(-8deg);margin-left:.08em}
+.hero h1 .year > span{display:inline-block;transform:skewX(8deg)}
+.hero-sub{max-width:520px;margin:1.6rem 0 2.2rem;font-size:1.15rem;color:#cdd6ee}
+.hero-sub strong{color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.hero-note{margin-top:1.3rem;font-size:.92rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.hero-note i{color:var(--yellow)}
+
+.hero-photo{position:relative;align-self:end;height:min(86svh,760px);display:flex;justify-content:center}
+.hero-photo img{height:100%;width:auto;object-fit:contain;object-position:bottom;position:relative;z-index:2;
+  filter:drop-shadow(0 0 0 var(--yellow)) drop-shadow(5px 0 0 var(--yellow)) drop-shadow(-5px 0 0 var(--yellow)) drop-shadow(0 -5px 0 var(--yellow)) drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.hero-photo .ph{display:none}
+.hero-photo.no-img img{display:none}
+.hero-photo.no-img .ph{display:flex}
+.ph{position:relative;z-index:2;width:min(420px,90%);height:88%;align-self:end;border:3px dashed rgba(255,210,63,.6);border-bottom:none;border-radius:220px 220px 0 0;align-items:center;justify-content:center;flex-direction:column;gap:.6rem;color:var(--yellow);text-align:center;padding:2rem;background:linear-gradient(180deg,rgba(255,210,63,.06),transparent)}
+.ph i{font-size:3rem}
+.ph b{font-family:var(--cond);text-transform:uppercase;font-size:1.3rem;letter-spacing:.05em}
+.ph small{color:var(--muted);font-size:.85rem}
+
+.badge-float{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:10px;padding:.8rem 1rem;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;align-items:center;gap:.7rem}
+.badge-float i{font-size:1.7rem;color:var(--blue)}
+.badge-float b{font-family:var(--cond);font-weight:900;font-size:1.6rem;line-height:1;display:block}
+.badge-float small{font-size:.78rem;color:#4b587a;font-weight:600;line-height:1.1;display:block}
+.badge-1{left:6%;top:34%;transform:rotate(-4deg)}
+.badge-2{right:-2%;top:58%;transform:rotate(3deg)}
+.badge-2 i{color:var(--red)}
+
+.chalk{position:absolute;font-family:var(--hand);color:rgba(255,255,255,.22);font-size:1.7rem;pointer-events:none;white-space:nowrap;z-index:1}
+
+/* ---------- faixa ---------- */
+.marquee{background:var(--yellow);color:var(--ink);overflow:hidden;position:relative;z-index:4;transform:rotate(-1.4deg) scale(1.03);margin:-14px 0 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.marquee-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee-track span{font-family:var(--cond);font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.6rem;padding:.6rem 1.4rem;display:flex;align-items:center;gap:1.4rem;white-space:nowrap}
+.marquee-track span::after{content:"✕";font-style:normal;font-size:1rem;color:var(--blue)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- seções ---------- */
+section{position:relative}
+.sec{padding:clamp(5rem,11vw,9rem) 0}
+.sec-title{font-family:var(--cond);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:.9;margin:.9rem 0 1.2rem}
+.sec-title em{font-style:italic;color:var(--blue-2)}
+.lead{font-size:1.15rem;color:#c3cde6;max-width:620px}
+
+/* por que agora — fundo claro tipo quadro branco */
+.light{background:var(--chalk);color:var(--ink)}
+.light .kicker{color:var(--blue)}
+.light .lead{color:#3d4a6b}
+.light .sec-title em{color:var(--blue)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.board{position:relative;background:#fff;border-radius:6px;padding:2.4rem 2.2rem 2rem;box-shadow:0 1px 0 #dfe4ef, 0 30px 60px -30px rgba(11,20,48,.35);border:1px solid #e3e8f2;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#eef2fa 1px,transparent 1px),linear-gradient(90deg,#eef2fa 1px,transparent 1px);background-size:28px 28px;opacity:.7}
+.board > *{position:relative}
+.board h3{font-family:var(--hand);font-size:2.2rem;color:var(--blue);line-height:1;margin-bottom:1.2rem}
+.board ol{list-style:none;display:grid;gap:1.1rem;counter-reset:n}
+.board li{counter-increment:n;display:grid;grid-template-columns:46px 1fr;gap:.9rem;align-items:start;font-size:1.05rem;color:#26314f}
+.board li::before{content:counter(n);font-family:var(--hand);font-weight:700;font-size:2rem;line-height:1;color:var(--ink);width:42px;height:42px;border:2.5px solid var(--ink);border-radius:50% 46% 52% 48%;display:grid;place-items:center}
+.board li b{display:block;font-family:var(--cond);text-transform:uppercase;font-size:1.25rem;color:var(--ink);letter-spacing:.01em}
+.board .scribble{position:absolute;right:1.4rem;bottom:1rem;font-family:var(--hand);font-size:1.5rem;color:var(--red);transform:rotate(-6deg)}
+.why-quote{margin-top:2rem;border-left:4px solid var(--yellow);padding:.4rem 0 .4rem 1.2rem;font-family:var(--cond);font-weight:700;font-style:italic;text-transform:uppercase;font-size:1.5rem;line-height:1.05;color:var(--ink)}
+
+/* o que tem no isolado */
+.dark-blue{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%)}
+.feat-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.2rem}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.feat{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:14px;padding:2rem 1.7rem 1.8rem;overflow:hidden;transition:border-color .3s, transform .3s}
+.feat:hover{border-color:rgba(91,140,255,.55);transform:translateY(-4px)}
+.feat .n{position:absolute;right:1rem;top:.3rem;font-family:var(--cond);font-weight:900;font-style:italic;font-size:5rem;color:rgba(255,255,255,.05);line-height:1}
+.feat i{font-size:2.1rem;color:var(--yellow);margin-bottom:1.1rem;display:block}
+.feat h3{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.7rem;line-height:1;margin-bottom:.6rem}
+.feat p{color:#aebbdb;font-size:1rem}
+.feat.big{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:center;background:linear-gradient(135deg,var(--blue) 0%,#1f4fd6 100%);border:none}
+.feat.big p{color:#e3eaff}
+.feat.big i{color:#fff}
+.q-card{background:var(--navy);border-radius:10px;padding:1.2rem 1.2rem 1rem;font-size:.9rem;border:1px solid rgba(255,255,255,.12);position:relative}
+.q-card .q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.q-card .q-top .tag{font-size:.95rem}
+.q-card .q-top small{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.q-steps{display:grid;gap:.45rem;font-family:var(--hand);font-size:1.45rem;line-height:1.1;color:#dfe7ff}
+.q-steps span{opacity:.92}
+.q-steps .ok{color:var(--yellow)}
+
+/* professor */
+.prof{background:var(--navy-2);overflow:hidden}
+.prof-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:4.5rem;align-items:center}
+.prof-media{position:relative}
+.frame{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--navy-3);border:1px solid var(--line)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
+.frame .ph{display:none;position:absolute;inset:0;width:auto;height:auto;border-radius:14px;border:3px dashed rgba(255,210,63,.5)}
+.frame.no-img .ph{display:flex;padding-bottom:7rem}
+.frame.no-img img{display:none}
+.prof-media .tag-name{position:absolute;left:-1rem;bottom:2rem;z-index:2}
+.prof-media .tag-name .tag{display:block;width:max-content;font-size:1.9rem}
+.prof-media .tag-name .tag + .tag{margin-top:.25rem;font-size:1.45rem}
+.prof-media .doodle{position:absolute;right:-1.5rem;top:-1.6rem;font-family:var(--hand);font-size:2rem;color:var(--yellow);transform:rotate(8deg);z-index:2}
+.creds{display:grid;gap:1rem;margin:2rem 0 2.2rem}
+.cred{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.cred i{font-size:1.6rem;color:var(--blue-2);flex:none;margin-top:2px}
+.cred b{font-family:var(--cond);text-transform:uppercase;font-size:1.25rem;display:block;line-height:1.1}
+.cred span{color:#aebbdb;font-size:.97rem}
+.stats{display:flex;gap:2.4rem;flex-wrap:wrap}
+.stat b{font-family:var(--cond);font-weight:900;font-style:italic;font-size:3.4rem;line-height:1;display:block}
+.stat b em{font-style:italic;color:var(--yellow)}
+.stat small{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;color:var(--muted);font-weight:700}
+
+/* galeria de aulas */
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:1rem;margin-top:3.2rem}
+.gallery .frame{aspect-ratio:auto}
+.gallery .frame:first-child{grid-row:span 2}
+.gallery .frame .cap{position:absolute;left:.9rem;bottom:.9rem;z-index:2}
+.gallery .frame .cap .tag{font-size:1.05rem}
+.gallery .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,16,39,.75));pointer-events:none}
+
+/* aprovados */
+.aprov{background:linear-gradient(180deg,var(--red) 0%,var(--red-2) 100%);overflow:hidden}
+.aprov .kicker{color:#ffd9da}
+.aprov .lead{color:#ffe1e2}
+.aprov-bg{position:absolute;left:-1rem;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:center;font-family:var(--cond);font-weight:900;font-style:italic;font-size:15rem;color:rgba(255,255,255,.06);pointer-events:none;line-height:1;white-space:nowrap;left:-16rem}
+.aprov-head{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end}
+.aprov-head .sec-title em{color:#fff;-webkit-text-stroke:0}
+.ap-row{display:flex;gap:1rem;width:max-content;margin-top:3rem}
+.ap-row + .ap-row{margin-top:1rem}
+.ap{width:290px;flex:none;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:1.1rem 1.2rem;display:flex;gap:.9rem;align-items:center;backdrop-filter:blur(2px)}
+.ap .chk{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.ap .chk i{color:var(--red);font-size:1.3rem}
+.ap b{font-family:var(--cond);text-transform:uppercase;font-size:1.3rem;line-height:1;display:block}
+.ap span{font-size:.88rem;color:#ffd6d8;font-weight:600}
+.ap-mask{overflow:hidden;margin:0 -4vw;padding:0 4vw;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+/* mídia */
+.media{padding:3.2rem 0;background:var(--navy);border-bottom:1px solid var(--line)}
+.media .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.media p{font-family:var(--cond);text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--muted);font-size:.95rem}
+.media ul{list-style:none;display:flex;gap:2.4rem;flex-wrap:wrap}
+.media li{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.45rem;opacity:.85;display:flex;align-items:center;gap:.5rem}
+.media li small{font-family:var(--body);font-style:normal;text-transform:none;font-weight:500;font-size:.85rem;color:var(--muted)}
+
+/* passo a passo */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3.4rem;position:relative}
+.steps::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:2px;background:repeating-linear-gradient(90deg,#c9d2e6 0 10px,transparent 10px 18px)}
+.step{text-align:center;padding:0 1.4rem;position:relative}
+.step .num{width:68px;height:68px;margin:0 auto 1.3rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--cond);font-weight:900;font-style:italic;font-size:2rem;position:relative;box-shadow:0 0 0 8px var(--chalk)}
+.step:nth-child(2) .num{background:var(--blue)}
+.step:nth-child(3) .num{background:var(--yellow);color:var(--ink)}
+.step h3{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.6rem;line-height:1;margin-bottom:.5rem}
+.step p{color:#46536f;font-size:1rem;max-width:300px;margin:0 auto}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
+details{border-bottom:1px solid var(--line);padding:1.3rem 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:1.4rem;line-height:1.1}
+summary::-webkit-details-marker{display:none}
+summary i{font-size:1.3rem;color:var(--yellow);transition:transform .3s;flex:none}
+details[open] summary i{transform:rotate(45deg)}
+details p{color:#b2bfdd;margin-top:.8rem;max-width:620px}
+
+/* cta final */
+.final{background:var(--blue);overflow:hidden;text-align:center;color:#fff}
+.final .grid-paper{mask-image:none;opacity:.6}
+.final h2{font-family:var(--cond);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(3rem,8vw,6.8rem);line-height:.86;position:relative}
+.final h2 span{display:inline-block;background:var(--yellow);color:var(--ink);padding:0 .14em;transform:skewX(-8deg)}
+.final h2 span > span{transform:skewX(8deg);background:none;padding:0}
+.final p{max-width:560px;margin:1.6rem auto 2.4rem;font-size:1.15rem;color:#e6edff;position:relative}
+.final .btn{position:relative;font-size:1.5rem;padding:1.2rem 2rem}
+.final .btn--yellow{box-shadow:7px 7px 0 var(--ink)}
+.final .chalk{color:rgba(255,255,255,.28)}
+.final small{display:block;margin-top:1.6rem;position:relative;font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.85}
+
+footer{background:var(--navy);padding:2.4rem 0;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+footer .soc{display:flex;gap:1rem}
+footer .soc a{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:1.25rem;color:#fff;transition:background .2s,border-color .2s}
+footer .soc a:hover{background:var(--blue);border-color:var(--blue)}
+footer .credit a{color:#fff;opacity:.7}
+
+/* whatsapp flutuante */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#fff;font-size:2rem;box-shadow:0 12px 30px rgba(37,211,102,.4);transition:transform .2s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* revelações (só quando o JS carrega) */
+.js .rv{opacity:0;transform:translateY(34px)}
+
+/* ---------- responsivo ---------- */
+@media (max-width:980px){
+  .top nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;align-items:start}
+  .hero-copy{padding-bottom:0}
+  .hero-photo{height:62svh;margin-top:1.5rem}
+  .badge-1{left:2%;top:18%}
+  .badge-2{right:2%;top:52%}
+  .name-bg{top:auto;bottom:26svh;right:-4vw;font-size:22vw}
+  .why-grid,.prof-grid,.faq-grid{grid-template-columns:1fr;gap:2.6rem}
+  .feats{grid-template-columns:1fr 1fr}
+  .feat.big{grid-column:span 2;grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+  .gallery .frame:first-child{grid-column:span 2;grid-row:span 1}
+  .aprov-head{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:2.4rem}
+  .steps::before{display:none}
+  .prof-media{max-width:460px}
+}
+@media (max-width:620px){
+  .top .btn span{display:none}
+  .feats{grid-template-columns:1fr}
+  .feat.big{grid-column:span 1}
+  .hero h1{font-size:clamp(3.1rem,15vw,4.6rem)}
+  .btn{font-size:1.15rem}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .chalk{display:none}
+  .stats{gap:1.6rem}
+  .stat b{font-size:2.7rem}
+  .gallery{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:240px}
+  .gallery .frame:first-child{grid-column:span 1}
+  .ap{width:250px}
+  .prof-media .tag-name{left:-.4rem}
+  .prof-media .doodle{right:.4rem}
+  .badge-float{padding:.6rem .8rem}
+  .badge-float b{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee-track,.wa-float::before{animation:none}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- ===== TOPO ===== -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Rodrigo Samir, início">
+      <b>RODRIGO SAMIR</b>
+      <small>Curso de Matemática</small>
+    </a>
+    <nav>
+      <a href="#isolado">O Isolado</a>
+      <a href="#professor">Professor</a>
+      <a href="#aprovados">Aprovados</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--yellow wa-link" href="#" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo"></i><span>Pré-matrícula</span></a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="grid-paper"></div>
+  <div class="name-bg" aria-hidden="true"><span>Rodrigo</span><span>Samir</span></div>
+
+  <span class="chalk" style="left:6%;top:21%" data-float>a² + b² = c²</span>
+  <span class="chalk" style="left:40%;top:16%;transform:rotate(-6deg)" data-float>Δ = b² − 4ac</span>
+  <span class="chalk" style="left:3%;bottom:12%;transform:rotate(4deg)" data-float>sen²x + cos²x = 1</span>
+
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="tag tag--blue hero-in"><span>🚀 Pré-matrícula 2027 liberada</span></span>
+      <h1 class="hero-in">
+        <span class="l1">Isolado de</span><br>
+        <span class="l2">Matemática</span><br>
+        <span class="year"><span>2027</span></span>
+      </h1>
+      <p class="hero-sub hero-in">Sua preparação para o <strong>ENEM 2027</strong> começa agora. Matemática com clareza, passo a passo e foco em resultado, com o <strong>Prof. Rodrigo Samir</strong>, Mestre em Matemática pela UFRN.</p>
+      <div class="hero-ctas hero-in">
+        <a class="btn btn--yellow wa-link" href="#" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo"></i>Garantir minha vaga</a>
+        <a class="btn btn--ghost" href="#isolado">Conhecer o Isolado <i class="ph-bold ph-arrow-down"></i></a>
+      </div>
+      <p class="hero-note hero-in"><i class="ph-fill ph-warning-circle"></i> A priori, turma única em 2027. Vagas limitadas.</p>
+    </div>
+
+    <div class="hero-photo" id="heroPhoto">
+      <!-- Troque por um PNG do professor SEM FUNDO (recorte). O contorno amarelo é aplicado automaticamente. -->
+      <img src="img/professor-recorte.png" alt="Professor Rodrigo Samir de braços cruzados" onerror="this.parentElement.classList.add('no-img')">
+      <div class="ph"><i class="ph-bold ph-user-focus"></i><b>Foto do professor</b><small>img/professor-recorte.png<br>(PNG sem fundo)</small></div>
+
+      <div class="badge-float badge-1" data-float>
+        <i class="ph-fill ph-users-three"></i>
+        <div><b>+6.000</b><small>alunos</small></div>
+      </div>
+      <div class="badge-float badge-2" data-float>
+        <i class="ph-fill ph-seal-check"></i>
+        <div><b>Mestre</b><small>em Matemática · UFRN</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Isolado 2027</span><span>ENEM 2027</span><span>Turma única</span><span>Vagas limitadas</span><span>Pré-matrícula aberta</span><span>Matemática com clareza</span>
+    <span>Isolado 2027</span><span>ENEM 2027</span><span>Turma única</span><span>Vagas limitadas</span><span>Pré-matrícula aberta</span><span>Matemática com clareza</span>
+  </div>
+</div>
+
+<!-- ===== POR QUE AGORA ===== -->
+<section class="sec light">
+  <div class="wrap why-grid">
+    <div class="rv">
+      <span class="kicker">Por que começar agora</span>
+      <h2 class="sec-title">Quem começa antes, <em>chega na frente.</em></h2>
+      <p class="lead">Preparar-se com antecedência faz toda a diferença numa boa aprovação no ENEM. Quanto antes você começa, mais tempo tem para entender a matéria de verdade, e não só decorar fórmula na véspera.</p>
+      <p class="why-quote">A pré-matrícula garante sua vaga na turma de 2027.</p>
+    </div>
+
+    <div class="board rv">
+      <h3>o plano é simples:</h3>
+      <ol>
+        <li><div><b>Base firme</b>O conteúdo explicado do jeito certo, sem pular etapa.</div></li>
+        <li><div><b>Muita questão</b>Questões no estilo ENEM e vestibulares, resolvidas em sala.</div></li>
+        <li><div><b>Estratégia de prova</b>O raciocínio mais rápido e seguro, longe das pegadinhas da banca.</div></li>
+      </ol>
+      <span class="scribble">ENEM 2027 ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== O ISOLADO ===== -->
+<section class="sec dark-blue" id="isolado">
+  <div class="wrap">
+    <div class="feat-head rv">
+      <div>
+        <span class="kicker">O Isolado de Matemática</span>
+        <h2 class="sec-title">Matemática em <em>clareza</em><br>e resultado.</h2>
+      </div>
+      <p class="lead" style="max-width:420px">Um curso só de Matemática, pensado para quem vai fazer o ENEM 2027 e os vestibulares e quer parar de perder ponto na área.</p>
+    </div>
+
+    <div class="feats">
+      <article class="feat big rv">
+        <div>
+          <i class="ph-bold ph-path"></i>
+          <h3>Resolução passo a passo</h3>
+          <p>Do enunciado à resposta: como interpretar o problema, qual conceito aplicar e por onde começar. É o mesmo cuidado que você vê nas resoluções das questões do ENEM no perfil do professor.</p>
+        </div>
+        <div class="q-card" aria-hidden="true">
+          <div class="q-top"><span class="tag tag--yellow"><span>Questão 160</span></span><small>ENEM · Geometria plana</small></div>
+          <div class="q-steps">
+            <span>1) ler com calma o que pede</span>
+            <span>2) desenhar o triângulo</span>
+            <span>3) a² + b² = c²</span>
+            <span class="ok">✓ resposta sem pegadinha</span>
+          </div>
+        </div>
+      </article>
+      <article class="feat rv">
+        <span class="n">02</span>
+        <i class="ph-bold ph-target"></i>
+        <h3>Foco no ENEM</h3>
+        <p>Conteúdo organizado pelo que mais cai e pelo jeito que a prova cobra.</p>
+      </article>
+      <article class="feat rv">
+        <span class="n">03</span>
+        <i class="ph-bold ph-warning-diamond"></i>
+        <h3>Anti-pegadinha</h3>
+        <p>Os erros que mais tiram ponto, mostrados antes que eles aconteçam na sua prova.</p>
+      </article>
+      <article class="feat rv">
+        <span class="n">04</span>
+        <i class="ph-bold ph-chalkboard-teacher"></i>
+        <h3>Aula de verdade</h3>
+        <p>Quadro, explicação e muita questão. Aula entregue em alto nível, do jeito que os aulões do professor são.</p>
+      </article>
+      <article class="feat rv">
+        <span class="n">05</span>
+        <i class="ph-bold ph-users"></i>
+        <h3>Turma única</h3>
+        <p>A priori, uma só turma em 2027. Por isso as vagas são limitadas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MÍDIA ===== -->
+<div class="media">
+  <div class="wrap">
+    <p>Professor visto em</p>
+    <ul>
+      <li>Band RN <small>· Bora pro ENEM</small></li>
+      <li>Jovem Pan Natal</li>
+      <li>SOS Enem e Vestibulares</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===== PROFESSOR ===== -->
+<section class="sec prof" id="professor">
+  <div class="wrap prof-grid">
+    <div class="prof-media rv">
+      <span class="doodle">esse é o cara →</span>
+      <div class="frame">
+        <img src="img/professor-sala.jpg" alt="Professor Rodrigo Samir dando aula" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="ph"><i class="ph-bold ph-image"></i><b>Foto em sala</b><small>img/professor-sala.jpg</small></div>
+      </div>
+      <div class="tag-name">
+        <span class="tag tag--white"><span>Rodrigo Samir</span></span>
+        <span class="tag tag--yellow"><span>Professor de Matemática</span></span>
+      </div>
+    </div>
+
+    <div class="rv">
+      <span class="kicker">Quem vai te dar aula</span>
+      <h2 class="sec-title">Transformo Matemática em <em>clareza</em> e resultado.</h2>
+      <p class="lead">O Prof. Rodrigo Samir já passou por mais de 6 mil alunos, preparando turmas para o ENEM e vestibulares. Ele resolve as provas do ENEM no próprio perfil, participa do “Bora pro ENEM” da Band RN e é conhecido pelos aulões de véspera lotados.</p>
+
+      <div class="creds">
+        <div class="cred"><i class="ph-bold ph-graduation-cap"></i><div><b>Mestre em Matemática</b><span>Universidade Federal do Rio Grande do Norte (UFRN)</span></div></div>
+        <div class="cred"><i class="ph-bold ph-exam"></i><div><b>Especialista em ENEM</b><span>Resolução comentada das questões da prova, ano após ano</span></div></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b><em>+</em><span data-count="6000">6.000</span></b><small>alunos</small></div>
+        <div class="stat"><b>UFRN</b><small>mestrado</small></div>
+        <div class="stat"><b>2027</b><small>turma única</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="gallery rv">
+      <div class="frame">
+        <img src="img/aula-1.jpg" alt="Aulão de Matemática" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="ph"><i class="ph-bold ph-image"></i><b>Aulão</b><small>img/aula-1.jpg</small></div>
+        <div class="cap"><span class="tag tag--blue"><span>Aulão de véspera</span></span></div>
+      </div>
+      <div class="frame">
+        <img src="img/aula-2.jpg" alt="Professor explicando no quadro" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="ph"><i class="ph-bold ph-image"></i><b>No quadro</b><small>img/aula-2.jpg</small></div>
+      </div>
+      <div class="frame">
+        <img src="img/aula-3.jpg" alt="Alunos em sala com o professor" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="ph"><i class="ph-bold ph-image"></i><b>Turma</b><small>img/aula-3.jpg</small></div>
+      </div>
+      <div class="frame">
+        <img src="img/aula-4.jpg" alt="Alunos estudando no aulão" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="ph"><i class="ph-bold ph-image"></i><b>Alunos</b><small>img/aula-4.jpg</small></div>
+      </div>
+      <div class="frame">
+        <img src="img/aula-5.jpg" alt="Foto da turma com o professor" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="ph"><i class="ph-bold ph-image"></i><b>Turma</b><small>img/aula-5.jpg</small></div>
+        <div class="cap"><span class="tag tag--yellow"><span>Sucesso!</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APROVADOS ===== -->
+<section class="sec aprov" id="aprovados">
+  <div class="aprov-bg" aria-hidden="true">APROVADO</div>
+  <div class="wrap aprov-head rv">
+    <div>
+      <span class="kicker">Resultado de verdade</span>
+      <h2 class="sec-title">Alunos que já <em>passaram.</em></h2>
+      <p class="lead">Alguns dos aprovados que estudaram Matemática com o professor.</p>
+    </div>
+    <a class="btn btn--yellow wa-link" href="#" target="_blank" rel="noopener" style="box-shadow:6px 6px 0 var(--ink)"><i class="ph-bold ph-whatsapp-logo"></i>Quero ser o próximo</a>
+  </div>
+
+  <div class="ap-mask">
+    <div class="ap-row" data-dir="-1">
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Giovana Gurgel</b><span>Psicologia · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Adriano Veríssimo</b><span>Ciência e Tecnologia · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Clarice Dantas</b><span>Enfermagem · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Ana Clara Dantas</b><span>Direito · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Pedro Seabra</b><span>Biomedicina · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Lucas Gabriel</b><span>Eng. de Produção · UFRN</span></div></div>
+    </div>
+    <div class="ap-row" data-dir="1">
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Júlia Araújo</b><span>Farmácia · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Arielly Sara de Moura</b><span>Nutrição · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Maria Letícia</b><span>Farmácia · UFRN</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Cassiano</b><span>Publicidade e Propaganda</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Fellipe Dantas</b><span>Engenharia de Energias</span></div></div>
+      <div class="ap"><span class="chk"><i class="ph-bold ph-check"></i></span><div><b>Bruno Mafra</b><span>Aprovado · UFRN</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO GARANTIR ===== -->
+<section class="sec light">
+  <div class="wrap" style="text-align:center">
+    <div class="rv">
+      <span class="kicker">Como garantir sua vaga</span>
+      <h2 class="sec-title">Três passos e <em>pronto.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Chama no WhatsApp</h3><p>Clique no botão e mande a mensagem que já vem pronta.</p></div>
+      <div class="step rv"><div class="num">2</div><h3>Faz a pré-matrícula</h3><p>O professor te passa valores, horários e como confirmar sua vaga.</p></div>
+      <div class="step rv"><div class="num">3</div><h3>Começa 2027 na frente</h3><p>Vaga garantida na turma do Isolado. Agora é estudar.</p></div>
+    </div>
+    <div class="rv" style="margin-top:3.4rem">
+      <a class="btn btn--blue wa-link" href="#" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo"></i>Fazer minha pré-matrícula</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DÚVIDAS ===== -->
+<section class="sec dark-blue" id="duvidas">
+  <div class="wrap faq-grid">
+    <div class="rv">
+      <span class="kicker">Dúvidas</span>
+      <h2 class="sec-title">Perguntas <em>frequentes.</em></h2>
+      <p class="lead">Ficou alguma dúvida? Fala direto com o professor no WhatsApp.</p>
+    </div>
+    <div class="rv">
+      <details open>
+        <summary>O que é o Isolado de Matemática? <i class="ph-bold ph-plus"></i></summary>
+        <p>É um curso só de Matemática com o Prof. Rodrigo Samir, voltado para a preparação do ENEM 2027 e dos vestibulares.</p>
+      </details>
+      <details>
+        <summary>Para quem é? <i class="ph-bold ph-plus"></i></summary>
+        <p>Para quem vai fazer o ENEM 2027 ou vestibulares e quer ir bem em Matemática, seja para tirar a dificuldade de base ou para subir a nota.</p>
+      </details>
+      <details>
+        <summary>Por que fazer a pré-matrícula? <i class="ph-bold ph-plus"></i></summary>
+        <p>A priori, haverá apenas uma turma em 2027 e as vagas são limitadas. A pré-matrícula garante seu lugar nela.</p>
+      </details>
+      <details>
+        <summary>Quanto custa e quais os horários? <i class="ph-bold ph-plus"></i></summary>
+        <p>Valores, horários e formas de pagamento são informados pelo professor no WhatsApp, no momento da pré-matrícula.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="sec final">
+  <div class="grid-paper"></div>
+  <span class="chalk" style="left:7%;top:18%;transform:rotate(-8deg)" data-float>f(x) = ax + b</span>
+  <span class="chalk" style="right:8%;bottom:20%;transform:rotate(6deg)" data-float>π ≈ 3,14</span>
+  <div class="wrap rv">
+    <h2>Não deixa<br>pra <span><span>depois.</span></span></h2>
+    <p>Garanta sua vaga na turma 2027 do Isolado de Matemática e comece a construir sua aprovação.</p>
+    <a class="btn btn--yellow wa-link" href="#" target="_blank" rel="noopener"><i class="ph-bold ph-whatsapp-logo"></i>Garantir minha vaga</a>
+    <small>Turma única · Vagas limitadas</small>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><b>RODRIGO SAMIR</b><small>Curso de Matemática</small></div>
+    <div class="soc">
+      <a href="https://www.instagram.com/profrodrigosamir/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ph-bold ph-instagram-logo"></i></a>
+      <a href="https://www.threads.net/@profrodrigosamir" target="_blank" rel="noopener" aria-label="Threads"><i class="ph-bold ph-threads-logo"></i></a>
+      <a class="wa-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ph-bold ph-whatsapp-logo"></i></a>
+    </div>
+    <p class="credit">© <span id="yr">2026</span> Prof. Rodrigo Samir · Site por <a href="https://www.instagram.com/anderson.fsfs/" target="_blank" rel="noopener">AndersonDev</a></p>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="ph-fill ph-whatsapp-logo"></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* link do WhatsApp (o mesmo da bio do Instagram) */
+const WA = 'https://wa.me/5584996382702?text=' + encodeURIComponent('Olá, Professor Rodrigo! Quero informações sobre o Isolado de Matemática.');
+document.querySelectorAll('.wa-link').forEach(a => a.href = WA);
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* topo ao rolar */
+const header = document.getElementById('top');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (window.gsap && window.ScrollTrigger && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* rolagem suave */
+  if (window.Lenis) {
+    const lenis = new Lenis({duration:1.1, smoothWheel:true});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); if (id.length < 2) return;
+      const el = document.querySelector(id); if (!el) return;
+      e.preventDefault(); lenis.scrollTo(el, {offset:-70});
+    }));
+  }
+
+  /* entrada do hero */
+  gsap.from('.hero-in', {y:40, opacity:0, duration:.9, stagger:.1, ease:'power3.out', delay:.15});
+  gsap.from('#heroPhoto > img, #heroPhoto > .ph', {y:80, opacity:0, duration:1.2, ease:'power3.out', delay:.3});
+  gsap.from('.badge-float', {scale:.6, opacity:0, duration:.7, stagger:.15, ease:'back.out(2)', delay:.9});
+  gsap.from('.name-bg span', {xPercent:12, opacity:0, duration:1.4, stagger:.12, ease:'power3.out'});
+
+  /* parallax do nome ao fundo */
+  gsap.to('.name-bg', {yPercent:25, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+
+  /* fórmulas e selos flutuando */
+  document.querySelectorAll('[data-float]').forEach((el, i) => {
+    gsap.to(el, {y:i % 2 ? 10 : -10, duration:2.6 + i * .3, repeat:-1, yoyo:true, ease:'sine.inOut'});
+  });
+
+  /* revelação das seções */
+  gsap.utils.toArray('.rv').forEach(el => {
+    gsap.to(el, {opacity:1, y:0, duration:.9, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 86%'}});
+  });
+
+  /* faixas de aprovados andando com a rolagem */
+  gsap.utils.toArray('.ap-row').forEach(row => {
+    const dir = +row.dataset.dir;
+    gsap.fromTo(row, {xPercent: dir < 0 ? 0 : -25}, {xPercent: dir < 0 ? -25 : 0, ease:'none',
+      scrollTrigger:{trigger:'#aprovados', start:'top bottom', end:'bottom top', scrub:true}});
+  });
+
+  /* contador */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const n = {v:0}, end = +el.dataset.count;
+    gsap.to(n, {v:end, duration:1.8, ease:'power2.out', scrollTrigger:{trigger:el, start:'top 90%'},
+      onUpdate(){ el.textContent = Math.round(n.v).toLocaleString('pt-BR'); }});
+  });
+} else {
+  document.documentElement.classList.remove('js');
+}
+</script>
+</body>
+</html>
